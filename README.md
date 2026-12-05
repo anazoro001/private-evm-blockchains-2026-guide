@@ -17,7 +17,7 @@ A private EVM blockchain is an Ethereum-compatible chain, one that runs the same
 1. **"Private" has three separable meanings:** permissioned access, confidential transactions, and isolation from (or connection to) public networks. A provider can offer one without the others (section 1).
 2. **[Documented]** Besu private networks give an operator control over membership, but Besu's maintainers are retiring Tessera-based privacy, so confidentiality needs a separate mechanism (section 1).
 3. **[Documented]** Providers differ in design. Rayls combines institution-run Sovereign ledgers, a shared Private Network Hub and a public chain, with an auditor view that is limited to Hub-recorded transactions (sections 2 and 3).
-4. **[Observed]** Independent testing on 2 December 2026 found that Base, Rayls Public Chain and Avalanche C-Chain gave the same outcome as Ethereum (an identical result, or an error on both sides) on 37, 33 and 27 of 40 comparable read-only probes, respectively. These measurements apply only to public endpoints, not to private deployments. All three chains differ from Ethereum somewhere (section 4).
+4. **[Observed]** Independent testing on 2 December 2026 found that Base, Rayls Public Chain and Avalanche C-Chain gave the same outcome as Ethereum (an identical result, or an error on both sides) on 36, 33 and 26 of 39 comparable read-only probes, respectively. The raw 40-probe totals, which include a Rayls-only address probe, are 37, 33 and 27. These measurements apply only to public endpoints, not to private deployments. All three chains differ from Ethereum somewhere (section 4).
 5. **[Observed]** "EVM-compatible" has layers: Rayls returns the same block-header keys as Ethereum, yet CLZ and four Ethereum system contracts differ. Avalanche's header differs most. Checking the features your contracts rely on matters more than the label (sections 4.1 to 4.6).
 
 ---
@@ -96,17 +96,25 @@ I did not have authorised RPC access to the private deployments discussed in thi
 - Do not infer a client from the Rayls version string.
 - The counts come from the `latest_block` object saved in each `rpc_probe_*.json` file. `python scripts/header_diff.py <ethereum.json> <other.json>` recomputes them (see Reproduce).
 
-### 4.2 Execution behaviour: 40 comparable probes **[Observed]**
+### 4.2 Execution behaviour: 39 comparable probes **[Observed]**
 
-I ran 47 read-only probes per chain against Ethereum: 40 comparable ones and 7 environment-specific ones (such as chain ID and timestamp) that are recorded but not compared. Each comparable probe ends in one of three outcomes: identical result, rejected on both chains, or different.
+I ran 47 read-only probes per chain against Ethereum. Seven are environment-specific (chain ID, timestamp and similar) and are recorded but not compared. One of the remaining 40 checks an address that exists only on Rayls (the USDr token address), so it cannot be compared fairly across chains. The main comparison below therefore uses the other **39 probes**. Each probe ends in one of three outcomes: identical result, error on both chains, or different.
 
-| Chain vs Ethereum | Identical | Rejected on both | Different | Same-or-rejected |
+| Chain vs Ethereum | Identical result | Error on both | Different | Same outcome |
 |---|---|---|---|---|
-| Base | 25 | 12 | 3 | **37 of 40** |
-| Rayls Public Chain | 21 | 12 | 7 | **33 of 40** |
-| Avalanche C-Chain | 22 | 5 | 13 | **27 of 40** |
+| Base | 24 | 12 | 3 | **36 of 39** |
+| Rayls Public Chain | 21 | 12 | 6 | **33 of 39** |
+| Avalanche C-Chain | 21 | 5 | 13 | **26 of 39** |
 
-One of the 40 probes checks an address that exists only on Rayls (the USDr token address). If you drop it from all three chains, the counts become Base 36 of 39, Rayls 33 of 39 and Avalanche 26 of 39. The Rayls run on 2 December reproduced the 33 of 40 result, with the same seven differences, from my earlier run on 14 November 2026, which used a different Ethereum reference endpoint.
+**Raw 40-probe results, kept for reproducibility** (they include the Rayls-only USDr address probe):
+
+| Chain vs Ethereum | Identical result | Error on both | Different | Same outcome |
+|---|---|---|---|---|
+| Base | 25 | 12 | 3 | 37 of 40 |
+| Rayls Public Chain | 21 | 12 | 7 | 33 of 40 |
+| Avalanche C-Chain | 22 | 5 | 13 | 27 of 40 |
+
+In the raw table, the USDr probe counts as identical for Base and Avalanche (no code on either side) and as a difference for Rayls (the Rayls endpoint returned a single byte, `0x00`, there, while Ethereum returned empty code). The Rayls run on 2 December reproduced the 33 of 40 result, with the same seven differences, from my earlier run on 14 November 2026, which used a different Ethereum reference endpoint.
 
 ### 4.3 Where each chain differs **[Observed]**
 
@@ -121,7 +129,8 @@ Every other probe produced a matching outcome on all three chains. For most of t
 | **Permit2 code** (address per [Uniswap docs](https://developers.uniswap.org/docs/protocols/permit2/overview)) | same size as Ethereum, 34 bytes differ | same size as Ethereum, same 34 bytes differ | no code at the canonical address |
 
 - Ethereum has deployed code at all four system-contract addresses.
-- **[Inference]** Permit2: on Ethereum, Base and Avalanche the code is 9,152 bytes, and Base and Avalanche differ from Ethereum in the same 34 bytes (within offsets 6975 to 7014). Each chain's own 32-byte chain ID appears inside its own copy of the code. That is consistent with chain-specific constants embedded in the contract, not with a different contract. A 32-byte constant plus the 2 bytes of the chain ID would account for 34.
+- **[Observed]** Permit2: on Ethereum, Base and Avalanche the code is 9,152 bytes, and Base and Avalanche differ from Ethereum in the same 34 bytes (within offsets 6975 to 7014). Each chain's own 32-byte chain ID appears inside its own copy of the code.
+- **[Inference]** Permit2's source declares a cached EIP-712 domain separator and a cached chain ID as immutable variables (see `src/EIP712.sol` in the [Uniswap Permit2 repository](https://github.com/Uniswap/permit2)), and Solidity writes immutable values into the deployed code at construction ([Solidity docs](https://docs.soliditylang.org/en/latest/contracts.html#constant-and-immutable-state-variables)). The pattern I saw fits that design. I did not map the 34 differing bytes to those variables, so I do not claim the exact cause.
 - **[Inference]** Avalanche's BLS result is what a call to an address with no precompile looks like. I did not test this beyond the short-input call.
 - On Rayls, "no code at the canonical Permit2 address on 2 December 2026" does not mean Permit2 is unavailable by other means.
 
@@ -137,9 +146,11 @@ Several methods failed on one endpoint or another (for example `debug_traceCall`
 
 **[Documented]** Axyl's repository documents the public chain IDs: mainnet 72957 and testnet 7295799 ([Axyl hardfork config doc](https://github.com/raylsnetwork/axyl/blob/main/docs/config-file.md)). The endpoint I probed returned 72957. The same document lists 487 as the chain ID of Axyl's local development network and 503 for its devnet.
 
-The Rayls team gave me the following explanation of my three Rayls observations. It came in a private reply, so it is not a public source, and I have not verified points 2 and 3 in the Axyl source code.
+**What my probes independently establish [Observed]:** the endpoint returned chain ID 72957 and the block header includes `requestsHash`. The seven BLS12-381 precompile addresses reject short input as Ethereum does. A CLZ call returns `NotActivated`. There is no code at the four Ethereum system-contract addresses or at Permit2's canonical address. These results are consistent with Prague support, but they do not prove that every Prague feature is active: a present `requestsHash` field and short-input BLS errors each test only one narrow thing.
 
-1. **Prague is active** on Rayls mainnet and testnet, including the BLS12-381 precompiles. My probes are consistent with this: the `requestsHash` header field is present and all seven BLS precompiles reject short input exactly as on Ethereum.
+**What the Rayls team told me.** This came in a private reply, so it is not a public source, and I have not verified points 2 and 3 in the Axyl source code.
+
+1. **Prague is active** on Rayls mainnet and testnet, including the BLS12-381 precompiles. My probes are consistent with this, but as noted above they do not establish it on their own.
 2. **CLZ is an Osaka feature** ([EIP-7939](https://eips.ethereum.org/EIPS/eip-7939)), not a Prague one. Osaka is not enabled in the current Axyl configuration, which explains the `NotActivated` response.
 3. **Activating a hardfork does not by itself deploy that fork's system contracts**, and Axyl's genesis configuration does not include the EIP-4788, 2935, 7002 and 7251 contracts. Rayls uses Axyl for consensus and manages validators through its own `ConsensusRegistry` contract, not through Ethereum's beacon chain.
 
@@ -179,11 +190,28 @@ A private EVM blockchain gives an institution control over who participates, but
 
 Python scripts in [`scripts/`](scripts/) make read-only JSON-RPC calls. No transactions are sent. Scripts: [`probe_rpc.py`](scripts/probe_rpc.py), [`run_probes.py`](scripts/run_probes.py), [`permit2_diff.py`](scripts/permit2_diff.py), [`header_diff.py`](scripts/header_diff.py), and the helper [`rpcutil.py`](scripts/rpcutil.py).
 
-```
+Replace every value in angle brackets (`<...>`) with your own. They are placeholders, not literal PowerShell arguments.
+
+```powershell
+python -m pip install -r requirements.txt
+
 python scripts/probe_rpc.py "<RPC_URL>" <label>
+
 python scripts/run_probes.py "<RPC_URL_A>" <label_a> "<RPC_URL_B>" <label_b>
+
 python scripts/permit2_diff.py
+
 python scripts/header_diff.py data/<ethereum_file>.json data/<other_file>.json
+```
+
+The execution probes in this piece were run with the public endpoints below. Public endpoints are rate-limited and can change, so results may differ on another day.
+
+```powershell
+python scripts/run_probes.py "https://mainnet.base.org" base "https://ethereum-rpc.publicnode.com" ethereum
+
+python scripts/run_probes.py "https://api.avax.network/ext/bc/C/rpc" avalanche_c "https://ethereum-rpc.publicnode.com" ethereum
+
+python scripts/run_probes.py "https://mainnet-rpc.rayls.com" rayls "https://ethereum-rpc.publicnode.com" ethereum
 ```
 
 Raw results for this piece (UTC timestamps in the file names) are in [`data/`](data/):
