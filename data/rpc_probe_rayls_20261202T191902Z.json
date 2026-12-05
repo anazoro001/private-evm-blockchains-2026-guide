@@ -1,0 +1,157 @@
+{
+  "label": "rayls",
+  "captured_utc": "2026-12-02T19:19:02.948207+00:00",
+  "methods": {
+    "web3_clientVersion": {
+      "result": "1.5.3 (6611b476d571e09b10b7e580a82e218cd68696b0)",
+      "error": null
+    },
+    "net_version": {
+      "result": "72957",
+      "error": null
+    },
+    "eth_chainId": {
+      "result": "0x11cfd",
+      "error": null
+    },
+    "eth_blockNumber": {
+      "result": "0xeef038",
+      "error": null
+    },
+    "eth_gasPrice": {
+      "result": "0xb2d05e000",
+      "error": null
+    },
+    "eth_maxPriorityFeePerGas": {
+      "result": "0x0",
+      "error": null
+    },
+    "eth_blobBaseFee": {
+      "result": "0x1",
+      "error": null
+    },
+    "eth_feeHistory": {
+      "result": {
+        "baseFeePerGas": [
+          "0xb2d05e000",
+          "0xb2d05e000",
+          "0xb2d05e000",
+          "0xb2d05e000",
+          "0xb2d05e000"
+        ],
+        "gasUsedRatio": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "baseFeePerBlobGas": [
+          "0x1",
+          "0x1",
+          "0x1",
+          "0x1",
+          "0x1"
+        ],
+        "blobGasUsedRatio": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "oldestBlock": "0xeef036",
+        "reward": [
+          [
+            "0x0",
+            "0x0"
+          ],
+          [
+            "0x0",
+            "0x0"
+          ],
+          [
+            "0x0",
+            "0x0"
+          ],
+          [
+            "0x0",
+            "0x0"
+          ]
+        ]
+      },
+      "error": null
+    },
+    "eth_syncing": {
+      "result": false,
+      "error": null
+    },
+    "eth_getBlockReceipts": {
+      "result": [],
+      "error": null
+    },
+    "eth_getProof": {
+      "result": {
+        "address": "0x0000000000000000000000000000000000000000",
+        "balance": "0x0",
+        "codeHash": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+        "nonce": "0x0",
+        "storageHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+        "accountProof": [
+          "0xf90211a0242165241936d4d81c6490919020a821d50b8551a02c712626c1068f64181558a0bce750208623c9c6c5781c477b46b97e2b5c0040ef30dc456a69fda53c897d97a0d57bef635fcf59dd14225c8f9828a7f218f9255b31157cf04f64e71520330161a0758a96ad91cf138c31a69891ad6fc37e0f480c67782fc5a8a0fbc514496057a0a058527d9bd6008250f3a94dee71b32d158520954a9512b8200513ac1a38d955fea01f21ed6481448a5f55b60869157cf6322e3a3afcc34e6f6bb559fc4b25d35a7ea0913afeca40a95fd00b8f9f9dec094fc1e24a1340a63fd843083b4bc0cb8412aca07b6a24711481f5e91a08df6d30915dba1ddf964ea37300434c5870ef132f0a56a06bc36bd4bb9ab92b0a257b5733046410ffc92af0e714d7550a1d963a166beff0a0296554e6582f2341ff0445977dc3ccb9aaff1cfe0c9a5b1c88057d973bbbb54ea0420191d3d782f26025020990ddfbae1d79e62852bf3bf41fa4868c5a6e1114cca0410f6f268b27b9f93fef69fc08a4616e5129a7adaf33d4ee0923ea08732f1c5fa05427283805e3de993b69cd31c4e4b6a67357ce5745392760e027c5f03c3fb3cfa0d03cc3d5bcabe2297fda5a17c02b4c43a740969bd111859349f53a0222608dd2a0d709e48ee296a714a39d2e5b7e136656c6dbc71d92574acebe1372b788f8d739a0bf0aa9871df5e5ea643678054925ab357b959bc209e3b985ec8b34e37f8fc4aa80",
+          "0xf90211a0b3683f9946711a89c0606c40935e1ba79a3d69c4ea665e026be957cf29639543a0d4f27bf59f2d57bc82412d5d4660d61eea17e6927a9f947be4cece2d5abd5c36a02f399a05adc22fff358650624486d67eba385a159d68554d6a3999c4418112a5a00d8846fd6bc200946193926bf2ef297e75d6824ad97cf1d45043ef0346f399e9a0335119f393775c635290279dd5bfeee0b6505c0d929760581f466d2089c915d5a002e25fff49be17664ff09fd919ec5f38343692567dcb3e354b745c973ba91f34a07f21d4be852aceb7d5b1846f87d33e74f46e75e42947065e4b98615b3b479e49a06aa98b6fcf13d6260ca3dc6bd4c81364279e6bce84e013d66f25d66b6622e6bfa0ffadbc68f35af694185534c2508ea4bb5e9f0c69eeeb6e89a6a4c3efa104f0ffa0a36d23bcc958492459cb288cebf6b87ccad04e27a81bb360d854fc23a2f60e75a09d5740aac426b52d2095dc8acb0728ad6cf20c53696fcf6784f9565868a1fcf7a0468087ed9a04c249b769a00697d1c73807af6542c7e8b9a546f90443de50e78fa030e1f48c801f3838e6472353ee617e448be2a17b617134ccfa3846341e4074cba01577b1b26f238968cc0352e9021efbea6b133ddd4a8b4748ecc124db108c0f2ba0aab2193b3c4c24ae41047b7fe2aadd3916221acb750fdbd75aa59f98ce8c0161a078ee7ce54b14a888ba0e99e4b51d3c3d818bb25e931c97793c2151b1103705af80",
+          "0xf90151a02201cf607e74d025ca3bec2150a67078b691757851c48c490a2d132c11df7ed9a0f98aa6699d163f8fa79c70097cb4f66c63d59c025d438ae1b1b52c56765ecdbaa0a41526510aedac5c75ab3e9a71e6a32f1277aa0aa34a89e961e44e60d5cadb78a05104ef5e8fc1c6dbcb96e5398a71d605a9a35b1c870a2b6d46a3c285f974f819a0b31de6fc984ead30f6b70b8327ec94d92a84219304cd3e2834380b8e7fcd5257a06e009185c31215932068d830a84482419640b608dad0d9512165cd919ea9ca24a05818deb1f7b598e73bd8a171a08f46ae57dcc071f026a629e9c5af1ba7332821a03f77262466665b6304e7e056b1da6946a6068426e8f5eb7adb89a5181aa54aa4a0f21ab70bc5ba4403d6dbe40b98387501e6e81be24058e6b357199e20973a2c90808080a08b38ffa2f182d33f20bb65282b29976dadb10ebaf108481582d4fbc09d10986f80808080",
+          "0xf8689f388cfaa7b5777bb1860223c8f37f82c471b4caae5474a3490fee199ced5f7eb846f8440180a00f43c6251f6ba8c5a35e5e47c2e5f1f86a12907c0e3b938f4504b3cd7332e766a0bd87e9c2e5478146a2dd8e18d7951145c4432ee8936eaefb224e46d874ef0049"
+        ],
+        "storageProof": []
+      },
+      "error": null
+    },
+    "debug_traceCall": {
+      "result": null,
+      "error": "Method not found"
+    },
+    "trace_block": {
+      "result": null,
+      "error": "Method not found"
+    },
+    "txpool_status": {
+      "result": null,
+      "error": "Method not found"
+    }
+  },
+  "latest_block": {
+    "hash": "0xc1dad4f07316fc94242c1d1a417a65fc6be5eeede5846e0b6e941109cc428622",
+    "parentHash": "0x845041cb582696c7b1b37bd94f66ea198eec575fe0e66e818fd886efbaa1fdf1",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "miner": "0xc2afe610a7cecc44ef8604fe9421271fe2990fe6",
+    "stateRoot": "0xda800abeec34962c932b86e745be167c1e2e36e232bf0d775f52d1aa1786782b",
+    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "difficulty": "0x0",
+    "number": "0xeef03d",
+    "gasLimit": "0x1dcd6500",
+    "gasUsed": "0x0",
+    "timestamp": "0x6b106f2c",
+    "extraData": "0x",
+    "mixHash": "0x9c5a3598a50a73bb0c31c7c15c1e6de2e4ea43200f96397dc2a16cc85f0cba85",
+    "nonce": "0x000000d9000048b8",
+    "baseFeePerGas": "0xb2d05e000",
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "blobGasUsed": "0x0",
+    "excessBlobGas": "0x0",
+    "parentBeaconBlockRoot": "0x9c5a3598a50a73bb0c31c7c15c1e6de2e4ea43200f96397dc2a16cc85f0cba85",
+    "requestsHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "size": "0x26c",
+    "uncles": [],
+    "transactions": [],
+    "withdrawals": []
+  },
+  "header_fields_present": {
+    "baseFeePerGas": true,
+    "withdrawalsRoot": true,
+    "blobGasUsed": true,
+    "excessBlobGas": true,
+    "parentBeaconBlockRoot": true,
+    "requestsHash": true
+  }
+}
